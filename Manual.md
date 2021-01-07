@@ -1,8 +1,11 @@
 The following is a copy/paste from my manual. It lacks formatting and images.
 
 Kevin Bagnato
+
 Five Crowns C++
+
 OPL Fall 2019
+
 
 Manual
 Bug Report
@@ -22,28 +25,37 @@ Feature Report
 -	There are no additional features to report.
 
 Class Descriptions
+
 Card
+
 This class represents a playing card by maintaining a value and a suit (both stored as characters.) The constructor will default both values to be 0 for easily determining uninitialized chards. Initialized cards are validated in the overloaded constructor. There are selectors and mutators for these variables as well a function to determine the score of the card (e.g. 3 for ‘3’, 11 for ‘Jack’, 50 for ‘Joker’, etc.).
 
 Deck
+
 This class holds an array of Cards. It is used to represent the Draw Pile, Discard Pile, and Player’s hands. There is functionality to add and remove the top Card or a given card (based on value & suit or index). A Deck can also be initialized to hold two complete decks. It can shuffle the order of the cards in hand.
 
 Player
+
 This class is the base class for the Human and Computer players. It has a Deck and functionality to move Cards between Decks (picking or dropping between itself and a given Deck). The pickCard and dropCard functions are virtual to allow dynamic binding during runtime.
 
 Human
+
 This class derives from the Player class and allows the user to decide which Cards and Decks to interact with. It uses the Player’s constructor and overwrites the pickCard and dropCard functions of its parent class.
 
 Computer
+
 This class derives from the Player class and implements a strategy for the computer player. It uses the Player’s constructor and overwrites the pickCard and dropCard functions of its parent class.
 
 Round
+
 This class represents a round during the game by storing information such as the round number, wildcard, Decks in use and pointers to the Players in play. The constructor will setup the Decks (initialize a double deck, shuffle it, deal a Card to each Player, and move the top Card to a new Deck). It will toss a coin and determine who goes first. It also steps the Player’s through their turns.
 
 Game
+
 This class orchestrates the overall logic of the game. It stores the Human and Computer Players, their respective scores, and the current Round. It will start a new Round and offer the user menu options between rounds. The user can save/load the current game state to/from a given text file. It will also determine who has the fewest points.
 
 Log
+
 •	September 11, 2019: Read through Five Crowns description and outline main classes with functions and members (1 hr). 
 •	Sep 12, 2019 -  I create Cards and Deck classes and test by creating a run of 5 Cards then adding them to a Deck (2 hr)
 •	Sep 13, 2019: I write shuffle, but it has duplicates in the result. To test this I used initDoubleDeck to initialize with 2 complete decks in order, then shuffled and printed them to the screen, and used an online list alphabetizer (https://alphabetizer.flap.tv) to check the order. There were plenty of duplicates, even though I followed Wikipedia’s pseudocode (https://en.wikipedia.org/wiki/Fisher–Yates_shuffle) to a T. (2 hours)
@@ -60,6 +72,7 @@ else, humanNext = (humanOutLast)
 1.	if someone goes out, break loop (end round)
 
 turn
+
 •	draw one card (ask player which pile) 
 •	assemble run or book 
 •	move to discard pile (ask player which card) 
